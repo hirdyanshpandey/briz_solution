@@ -1,0 +1,53 @@
+*{scrollbar-width:thin;scrollbar-color:#c421394f transparent}
+header nav details{position:static}
+header nav details[open] summary{color:#b41126}
+header nav details[open] aside,#languages:not([hidden]){
+ display:grid;position:absolute;top:100%;left:50%;right:auto;transform:translateX(-50%);width:min(94vw,1400px);grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:5px;padding:18px;background:white;border:1px solid #f0e3e6;border-radius:18px;box-shadow:0 24px 48px #30061420;max-height:72dvh;overflow:auto;z-index:8;overscroll-behavior:contain
+}
+header nav details aside a,#languages button,#langToggle,.filters button{
+ display:flex;align-items:center;gap:10px;text-align:start;white-space:normal;font:inherit;color:var(--ink);border:0;background:white;cursor:pointer;padding:12px;border-radius:12px;transition:background .2s,color .2s
+}
+header nav details aside a{font-size:14px;line-height:1.35}
+header nav details aside a svg,.filters svg{display:block;color:#bd122a;width:19px;height:19px;flex:none}
+header nav details aside a:is(:hover,:focus-visible,:first-child),#languages button:is(:hover,[aria-pressed=true]){background:#fff0f2;color:#ac0d21}
+#langToggle{padding:0;gap:4px}
+#languages:not([hidden]){width:204px;grid-template-columns:1fr;top:calc(100% + 10px);font-size:14px;padding:8px}
+#languages button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+@media(max-width:1230px){
+ header #menu{display:flex;background:transparent;padding:6px;color:var(--ink)}
+ header nav{display:none;position:absolute;inset:100% 0 auto;padding:18px;background:white;max-height:78dvh;overflow:auto;font-size:15px;overscroll-behavior:contain}
+ header nav.show{display:grid;gap:16px}
+ .localeSwitch{margin-inline-start:auto}
+ header .assistantBtn{margin-left:0}
+}
+@media(max-width:1350px){
+ header nav.show details[open] aside{position:static;transform:none;width:100%;box-shadow:none;max-height:none;margin-top:10px;padding:5px;background:#fcf7f8}
+}
+@media(max-width:650px){
+ #languages:not([hidden]){position:absolute;left:auto;right:-30px;transform:none}
+ [dir=rtl] #languages:not([hidden]){left:-30px;right:auto}
+}
+.cap{max-width:1500px;margin:auto;padding:clamp(16px,4vw,68px);color:#251921;overflow-wrap:anywhere}
+.capHero{padding:clamp(24px,5vw,84px);background:linear-gradient(100deg,#210913 12%,#6b0d22c9 55%,#75162820),url(/hangar.webp) center/cover;color:white;border-radius:26px}
+.cap .capHero h1{color:white;font-size:clamp(36px,5vw,80px);max-width:15ch;line-height:1.07;letter-spacing:-.045em;margin:18px 0}
+.cap .capHero :is(.eyebrow,p){color:white;max-width:47ch}
+.capHero label{display:flex;align-items:center;gap:10px;background:white;color:#ad1227;padding:0 16px;border-radius:14px;max-width:460px;margin-top:22px}
+.capHero input{min-width:0;background:transparent;border:none;width:100%;padding:15px 0;color:#231720}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.filters button{font-size:14px;border:1px solid #eedee2;font-weight:700}
+.filters button:is(:hover,[aria-pressed=true]){background:#bb142b;color:white}
+.filters button:is(:hover,[aria-pressed=true]) svg{color:white}
+.cap h2{font-size:clamp(24px,2.6vw,40px);margin:48px 0 18px;letter-spacing:-.035em}
+.capGrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));margin-bottom:32px}
+.capGrid>*{position:relative;background:linear-gradient(140deg,#fff6f7,#fff 60%);border:1px solid #f0e1e4;border-radius:20px;padding:22px;transition:transform .25s,border-color .25s}
+.capGrid svg,.capGrid strong{color:#bd122a;font-size:22px}
+.capGrid svg:last-child{position:absolute;inset-block-start:22px;inset-inline-end:22px}
+.capGrid img{width:100%;height:170px;object-fit:cover;border-radius:14px}
+.capGrid h3{font-size:21px;margin:18px 0 10px}
+.cap p{font-size:16px;line-height:1.65;color:#62545b}
+.capGrid a:hover{transform:translateY(-4px);border-color:#d41936}
+@media(prefers-reduced-motion:no-preference){
+ header details[open] aside,#languages:not([hidden]),.capGrid>*{animation:capShow .24s ease-out}
+ @keyframes capShow{from{opacity:0;translate:0 6px}}
+}
+.cap [hidden]{display:none!important}

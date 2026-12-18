@@ -1,0 +1,29 @@
+export function interiors({e,icon,link,source,groups,solutions,address,rich}){
+ const ribbon=(tag,title,desc,img,actions='')=>`<div class="ribbon"><img src="/${img}.webp" alt=""><div><div class="eyebrow">${e(tag)}</div><h1>${e(title)}</h1>${desc}${actions}</div></div>`
+ const metrics=[['users','50+','Employees'],['handshake','500+','Customers worldwide'],['globe','2+','Countries'],['glasses','200','AR/VR apps delivered']]
+ const stats=`<div class="figures">${metrics.map(([ic,value,t])=>`<div>${icon(ic)}<b translate="no">${value}</b><span>${t}</span></div>`).join('')}</div>`
+ const purpose=`<div class="duo" id="mission">${[
+ ['target','Our mission','Help organizations work more efficiently and meet compliance requirements through software built around their needs.'],
+ ['wing','Our vision','Build a global IT services company that brings the same engineering standards to every project, on site and remotely.']
+ ].map(([art,t,d])=>`<article><div><h2>${t}</h2><p>${d}</p></div><img loading="lazy" src="/${art}.webp" alt=""></article>`).join('')}</div>`
+ const steps=[
+ ['scan','Discover','Identify the people who will use the product, the problem they face and how to measure success.'],
+ ['pen-tool','Design','Map out a real task and test a prototype with the people who perform it.'],
+ ['code-xml','Build','Connect the required systems and deliver working features in small releases.'],
+ ['shield-check','Validate','Review functionality, accessibility and security against the project goals.'],
+ ['rocket','Launch','Plan the rollout, train the team and use feedback to refine the next release.']]
+ const process=`<div class="process" id="process"><div class="eyebrow">How we work</div><h2>From idea to launch</h2><div class="journeyLine">${steps.map(([ic,t],i)=>`<button type="button" data-phase="${i}" aria-pressed="${!i}" aria-controls="phase-${i}"><span>${icon(ic)}</span><small translate="no">0${i+1}</small><b>${t}</b></button>`).join('')}</div>${steps.map(([,t,d],i)=>`<div class="phase" id="phase-${i}" ${i?'hidden':''}><b>${t}</b><span>${d}</span></div>`).join('')}</div>`
+ const chart=`<div class="scope" id="capabilities"><div><div class="eyebrow">Technology portfolio</div><h2>Services by category</h2><p>Select a bar to explore the services in that category.</p>${link('/technology','Technology map','btn glass')}</div><div class="bars">${[...groups].sort((a,b)=>b[2].length-a[2].length).map(([label,,ids])=>`<details name="portfolio"><summary><span>${label}</span><meter min="0" max="${Math.max(...groups.map(g=>g[2].length))}" value="${ids.length}" aria-label="${label}"></meter><b>${ids.length}</b>${icon('chevron-down')}</summary><div>${ids.map(k=>link('/solutions/'+k,solutions[k][0],'text')).join('')}</div></details>`).join('')}</div></div>`
+ const team=`<div id="leadership"><div class="eyebrow">Leadership</div><h2>Meet the team</h2><div class="people">${source.team.map((m,i)=>`<article>${i===3?'<span translate="no">AG</span>':`<img class="person${i}" loading="lazy" src="/people/${i+1}.webp" alt="">`}<div><h3 translate="no">${e(m.name)}</h3><p>${e(m.description)}</p></div></article>`).join('')}</div></div>`
+ const principles=`<div class="principles" id="quality"><div>${icon('handshake')}<h3>Corporate philosophy</h3><p>We expect integrity in client relationships and consistent standards across delivery teams.</p></div><div>${icon('shield-check')}<h3>Quality policy</h3><p>Our software and service teams use structured methods including ITIL, PRINCE2 and RUP. Quality assurance reviews delivery against the agreed business goals.</p></div></div>`
+ const about=body=>`<div class="interior company">${ribbon('About us','Briz Solution',rich(body),'campus','<div class="actions"><a class="btn" href="/about#mission">Mission &amp; vision '+icon('arrow-down')+'</a><a class="btn glass" href="/about#leadership">Meet the team '+icon('users')+'</a></div>')}${stats}${purpose}${process}${chart}${principles}${team}<div id="office">${icon('map-pin')}<div>${address}</div></div></div>`
+ const images={ai:'city',automation:'turbine',cloud:'globe',simulation:'cockpit','virtual-reality':'headset','aviation-software':'hangar',training:'headset',engineering:'turbine',mro:'turbine',airlines:'hangar',aerospace:'portal','aeronautical-engineering':'cockpit',web:'studio',erp:'cubes',enterprise:'cubes',security:'globe',iot:'turbine',embedded:'turbine'}
+ function service(k,slug,title,desc,detail,extra){
+  const serviceId=k==='industries'?detail:slug
+  const group=groups.find(g=>g[2].includes(serviceId))
+  const related=(group?.[2]||[]).filter(s=>s!==serviceId)
+  const action=k==='industries'?link('/solutions/'+serviceId,solutions[serviceId][0]):link('/contact','Discuss your project')
+  return `<div class="interior detailPage">${ribbon(k==='industries'?'Industries':'Solutions',title,`<p>${e(desc)}</p>`,images[slug]||images[serviceId]||'city',action)}<div class="focusText"><div class="eyebrow">Our approach</div><h2>${e(solutions[serviceId][3])}</h2>${extra}</div>${process}<div class="exploreMore"><div class="eyebrow">Related services</div>${related.map(s=>link('/solutions/'+s,solutions[s][0],'line')).join('')}${link('/technology','Technology map','line')}</div></div>`
+ }
+ return {about,service,process,chart,ribbon}
+}
