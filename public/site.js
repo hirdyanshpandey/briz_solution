@@ -227,3 +227,35 @@ document.addEventListener('click',e=>{
  if(e.target.closest('nav a'))document.querySelectorAll('nav details').forEach(d=>d.open=false)
  if(!e.target.closest('nav,#menu'))document.querySelector('nav.show')?.classList.remove('show')
 })
+
+function showSlide(view,step=0){
+ const picker=view.querySelector('select'),count=picker.options.length
+ picker.selectedIndex=(picker.selectedIndex+step+count)%count
+ const number=picker.value.padStart(2,'0'),img=view.querySelector('img')
+ img.src='/deck/slide-'+number+'.jpg'
+ img.alt=picker.selectedOptions[0].textContent
+ view.querySelector('output').textContent=number+' / '+count
+ view.querySelector('p').hidden=number!=='27'
+ view.querySelector('.deckZoom').setAttribute('aria-pressed','false')
+ view.querySelector('.deckFrame').classList.remove('zoomed')
+ play(img,[{opacity:.5},{opacity:1}],230)
+}
+document.addEventListener('change',e=>{
+ if(e.target.matches('.deckViewer select'))showSlide(e.target.closest('.deckViewer'))
+})
+document.addEventListener('click',e=>{
+ if(e.target.closest('.readDeck')){
+  const view=document.querySelector('.deckViewer')
+  view.querySelector('select').focus({preventScroll:true})
+  view.scrollIntoView({behavior:lowMotion.matches?'instant':'smooth',block:'start'})
+ }
+ const view=e.target.closest('.deckViewer')
+ if(!view)return
+ const arrow=e.target.closest('[data-step]')
+ if(arrow)showSlide(view,Number(arrow.dataset.step))
+ if(e.target.closest('.deckZoom,.deckFrame img')){
+  const frame=view.querySelector('.deckFrame')
+  view.querySelector('.deckZoom').setAttribute('aria-pressed',String(frame.classList.toggle('zoomed')))
+  frame.scrollLeft=0
+ }
+})

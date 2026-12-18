@@ -51,3 +51,41 @@ header nav details aside a:is(:hover,:focus-visible,:first-child),#languages but
  @keyframes capShow{from{opacity:0;translate:0 6px}}
 }
 .cap [hidden]{display:none!important}
+
+/* Original Briz capability deck */
+.capHero{background:linear-gradient(95deg,#250c17 4%,#630b1ce8 38%,#58082219 85%),url(/deck/flight.jpg) 65% center/cover}
+.readDeck,.deckTools button{display:inline-flex;gap:10px;align-items:center;justify-content:center;border-radius:30px;background:#c01129;color:white;padding:12px 20px;font:inherit;font-weight:700;border:0;cursor:pointer}
+.readDeck{margin-top:16px}
+.readDeck svg,.deckTools svg{width:19px;height:19px}
+.capGrid .sample{height:138px;object-fit:cover}
+.capGrid .sample-cloud,.capGrid .sample-oracle,.capGrid .sample-iot{object-fit:contain;background:white}
+.capGrid .sample-oracle{background:#f00}
+.capGrid .sample~svg:last-child{background:#fff;border-radius:50%;padding:5px;width:31px;height:31px;margin:8px}
+.deckViewer,.stackVisual{max-width:1180px;width:92%;margin:0 auto 6vw;padding:clamp(14px,3vw,40px);background:linear-gradient(145deg,#fff5f6,white 68%);border:1px solid #efdce0;border-radius:26px;scroll-margin-top:86px}
+.deckBar,.deckTools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.deckBar h2,.deckNetwork h2,.stackVisual h2{font-size:clamp(25px,3vw,42px);margin:10px 0;line-height:1.15}
+.deckBar select{width:min(100%,340px);min-width:0;border-radius:12px;background:#fff;color:#30151b;padding:13px;border:1px solid #e4cdd2;font:inherit}
+.deckFrame{margin:16px 0;overflow:auto;max-height:64dvh;border-radius:12px;background:white;border:1px solid #eadde1;direction:ltr}
+.deckFrame img,.stackVisual img{width:100%;height:auto;display:block;aspect-ratio:1440/811;object-fit:contain}
+.deckFrame img{cursor:zoom-in;max-height:63dvh}
+.deckFrame.zoomed img{width:max(1440px,130%);max-width:none;max-height:none;cursor:zoom-out}
+.deckTools{justify-content:center;direction:ltr}
+.deckTools button{padding:12px}
+.deckTools button:hover,.readDeck:hover{background:#910c22}
+.deckTools output{font-variant-numeric:tabular-nums;font-weight:700}
+.deckTools .deckZoom{background:white;color:#b01124;border:1px solid #edd6da}
+.deckTools .deckZoom[aria-pressed=true]{background:#281721;color:#fff}
+.stackVisual img{margin:20px 0}
+.deckNetwork{margin:42px 0}
+.deckNetwork .partners{grid-template-columns:repeat(4,minmax(0,1fr))}
+.connect img.deckContact{object-position:50% 52%}
+@media(max-width:700px){
+ .deckNetwork .partners{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .capHero{background-position:75% center;background-image:linear-gradient(90deg,#310515ef,#590d2399),url(/deck/flight.jpg)}
+ .deckTools{gap:8px}
+}
+.results article{display:flex;flex-direction:column}
+.results article>div{margin-top:auto;padding-top:14px;border-top:1px solid #f1dede}
+.results article p{font-size:16px;line-height:1.65;color:#584952;margin:0 0 18px}
+.results article .line{margin-top:16px}
+.results article img[src="/deck/iot.jpg"]{object-fit:contain;background:#304884}

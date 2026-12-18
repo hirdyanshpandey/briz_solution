@@ -1,10 +1,10 @@
 export function interiors({e,icon,link,source,groups,solutions,address,rich}){
- const ribbon=(tag,title,desc,img,actions='')=>`<div class="ribbon"><img src="/${img}.webp" alt=""><div><div class="eyebrow">${e(tag)}</div><h1>${e(title)}</h1>${desc}${actions}</div></div>`
+ const ribbon=(tag,title,desc,img,actions='')=>`<div class="ribbon"><img src="/${img.startsWith('deck/')?img+'.jpg':img+'.webp'}"  alt=""><div><div class="eyebrow">${e(tag)}</div><h1>${e(title)}</h1>${desc}${actions}</div></div>`
  const metrics=[['users','50+','Employees'],['handshake','500+','Customers worldwide'],['globe','2+','Countries'],['glasses','200','AR/VR apps delivered']]
  const stats=`<div class="figures">${metrics.map(([ic,value,t])=>`<div>${icon(ic)}<b translate="no">${value}</b><span>${t}</span></div>`).join('')}</div>`
  const purpose=`<div class="duo" id="mission">${[
- ['target','Our mission','Help organizations work more efficiently and meet compliance requirements through software built around their needs.'],
- ['wing','Our vision','Build a global IT services company that brings the same engineering standards to every project, on site and remotely.']
+ ['target','Our mission','Make complex work easier to practise, track and improve. We start with the people doing the job and test each solution against their daily tasks.'],
+ ['wing','Our vision','Give teams anywhere the ability to rehearse difficult procedures safely and use reliable operational data to make decisions.']
  ].map(([art,t,d])=>`<article><div><h2>${t}</h2><p>${d}</p></div><img loading="lazy" src="/${art}.webp" alt=""></article>`).join('')}</div>`
  const steps=[
  ['scan','Discover','Identify the people who will use the product, the problem they face and how to measure success.'],
@@ -23,7 +23,7 @@ export function interiors({e,icon,link,source,groups,solutions,address,rich}){
   const group=groups.find(g=>g[2].includes(serviceId))
   const related=(group?.[2]||[]).filter(s=>s!==serviceId)
   const action=k==='industries'?link('/solutions/'+serviceId,solutions[serviceId][0]):link('/contact','Discuss your project')
-  return `<div class="interior detailPage">${ribbon(k==='industries'?'Industries':'Solutions',title,`<p>${e(desc)}</p>`,images[slug]||images[serviceId]||'city',action)}<div class="focusText"><div class="eyebrow">Our approach</div><h2>${e(solutions[serviceId][3])}</h2>${extra}</div>${process}<div class="exploreMore"><div class="eyebrow">Related services</div>${related.map(s=>link('/solutions/'+s,solutions[s][0],'line')).join('')}${link('/technology','Technology map','line')}</div></div>`
+  return `<div class="interior detailPage">${ribbon(k==='industries'?'Industries':'Solutions',title,`<p>${e(desc)}</p>`,({'virtual-reality':'deck/vr',sap:'deck/sap',salesforce:'deck/salesforce'})[slug]||images[slug]||images[serviceId]||'city',action)}<div class="focusText"><div class="eyebrow">Our approach</div><h2>${e(solutions[serviceId][3])}</h2>${extra}</div>${process}<div class="exploreMore"><div class="eyebrow">Related services</div>${related.map(s=>link('/solutions/'+s,solutions[s][0],'line')).join('')}${link('/technology','Technology map','line')}</div></div>`
  }
  return {about,service,process,chart,ribbon}
 }
